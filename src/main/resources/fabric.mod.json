@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "realisticx",
+  "version": "${version}",
+  "name": "RealisticX",
+  "description": "One-jar realism: installs a bundled Bliss shader pack and applies the EVERYTHING EXTREME preset for Iris. Adds PBR/POM texture generator tooling.",
+  "authors": ["You"],
+  "license": "MIT (mod code); bundled shader pack keeps its own license",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": ["dev.realisticx.RealisticXPreLaunch"]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "java": ">=17"
+  },
+  "recommends": {
+    "iris": "*",
+    "sodium": "*"
+  }
+}
