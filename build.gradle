@@ -41,6 +41,23 @@ processResources {
     }
 }
 
+// PackInstallerSelfTest is a plain main() class (no JUnit), so Gradle's own `test` task would
+// fail on Gradle 9 with "no tests discovered". Disable it and run the self-test as a normal task.
+tasks.named('test') {
+    enabled = false
+}
+
+tasks.register('selfTest', JavaExec) {
+    group = 'verification'
+    description = 'Runs PackInstallerSelfTest (plain main(), no JUnit).'
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.realisticx.PackInstallerSelfTest'
+}
+
+tasks.named('check') {
+    dependsOn 'selfTest'
+}
+
 jar {
     from('LICENSE.txt')
     manifest { attributes 'Implementation-Version': project.version }
