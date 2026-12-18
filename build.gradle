@@ -1,0 +1,47 @@
+plugins {
+    id 'java'
+}
+
+group = project.maven_group
+version = project.mod_version
+base.archivesName = 'realisticx'
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    // Loader API only (PreLaunchEntrypoint, FabricLoader). No Minecraft, no Loom, no remapping.
+    compileOnly "net.fabricmc:fabric-loader:${project.fabric_loader_version}"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+// Your Bliss zip (bliss-input/*.zip) is embedded into the jar as realisticx/pack/Bliss.zip.
+// It is git-ignored on purpose: Bliss/Chocapic13 have their own license, so do not publish
+// a jar that contains it. Build locally for personal use.
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+    from('bliss-input') {
+        include '*.zip'
+        rename { 'Bliss.zip' }
+        into 'realisticx/pack'
+    }
+}
+
+jar {
+    from('LICENSE.txt')
+    manifest { attributes 'Implementation-Version': project.version }
+}

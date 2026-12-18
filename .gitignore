@@ -1,0 +1,6 @@
+.gradle/
+build/
+.idea/
+*.iml
+bliss-input/*.zip
+run/
